@@ -1,0 +1,6 @@
+{
+  "name": "EMMA · Apoyo Emocional CBTIS 304",
+  "description": "Espacio seguro, anónimo y gratuito de primeros auxilios emocionales, chatbot de contención, citas con psicología escolar y líneas de ayuda profesional para estudiantes del CBTIS 304.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

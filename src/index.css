@@ -1,0 +1,172 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ice-50: #F2F8FE;
+  --color-ice-100: #DCEAFB;
+  --color-ice-200: #AFCDEA;
+  --color-ice-300: #98C3ED;
+  --color-cerulean-500: #6AA9E9;
+  --color-cobalt-600: #4A9AE9;
+  --color-cobalt-700: #3580CF;
+  --color-navy-800: #2E5C8C;
+  --color-navy-900: #1E3F66;
+  --color-slate-blue: #6283A6;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #b7ccec;
+    color: #427fca;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@keyframes emma-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes emma-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20% {
+    transform: rotate(-16deg);
+  }
+  40% {
+    transform: rotate(10deg);
+  }
+  60% {
+    transform: rotate(-12deg);
+  }
+  80% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes emma-blink {
+  0%, 92%, 100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.15);
+  }
+}
+
+@keyframes emma-pop {
+  0% {
+    transform: scale(0.92) translateY(2px);
+  }
+  45% {
+    transform: scale(1.12) translateY(-7px);
+  }
+  75% {
+    transform: scale(0.97) translateY(0px);
+  }
+  100% {
+    transform: scale(1) translateY(0px);
+  }
+}
+
+@keyframes emma-sparkle {
+  0%, 100% {
+    transform: scale(0.85) rotate(0deg);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.15) rotate(12deg);
+    opacity: 1;
+  }
+}
+
+@keyframes emma-dizzy {
+  0%, 100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  20% {
+    transform: rotate(-8deg) translateX(-3px);
+  }
+  40% {
+    transform: rotate(7deg) translateX(3px);
+  }
+  60% {
+    transform: rotate(-6deg) translateX(-2px);
+  }
+  80% {
+    transform: rotate(6deg) translateX(2px);
+  }
+}
+
+@keyframes emma-eye-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-emma-float {
+  animation: emma-float 3.2s ease-in-out infinite;
+}
+
+.animate-emma-wave {
+  transform-box: fill-box;
+  transform-origin: 20% 80%;
+  animation: emma-wave 2.6s ease-in-out infinite;
+}
+
+.animate-emma-blink {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emma-blink 4.5s ease-in-out infinite;
+}
+
+.animate-emma-pop {
+  animation: emma-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-emma-sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emma-sparkle 1.4s ease-in-out infinite;
+}
+
+.animate-emma-dizzy {
+  transform-box: fill-box;
+  transform-origin: 50% 65%;
+  animation: emma-dizzy 0.75s ease-in-out infinite;
+}
+
+.animate-emma-eye-spin {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: emma-eye-spin 0.9s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
