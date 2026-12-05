@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { ArrowLeft, CheckCircle2, Copy } from "lucide-react";
 import { APPOINTMENT_CATEGORIES } from "../data/emmaContent";
 import type { AppSection, SlotItem } from "../types";
-import { fetchJson } from "../utils/api";
+import { extractErrorMessage, fetchJson } from "../utils/api";
 
 interface AppointmentSchedulerProps {
   onNavigate: (section: AppSection) => void;
@@ -114,7 +114,7 @@ export function AppointmentScheduler({ onNavigate }: AppointmentSchedulerProps) 
           slot: string;
           shift: string;
         };
-        error?: string;
+        error?: unknown;
       }>("/api/appointments", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -131,7 +131,7 @@ export function AppointmentScheduler({ onNavigate }: AppointmentSchedulerProps) 
       });
 
       if (!ok || !data.appointment) {
-        throw new Error(data.error || "No se pudo registrar tu cita.");
+        throw new Error(extractErrorMessage(data.error, "No se pudo registrar tu cita."));
       }
 
       setCreatedFolio(data.appointment);
@@ -150,7 +150,7 @@ export function AppointmentScheduler({ onNavigate }: AppointmentSchedulerProps) 
     setLookupResult(null);
     setLookupLoading(true);
     try {
-      const { ok, data } = await fetchJson<LookupResult & { error?: string }>(
+      const { ok, data } = await fetchJson<LookupResult & { error?: unknown }>(
         "/api/appointments/lookup",
         {
           method: "POST",
@@ -162,7 +162,7 @@ export function AppointmentScheduler({ onNavigate }: AppointmentSchedulerProps) 
         }
       );
       if (!ok) {
-        throw new Error(data.error || "No se encontró el folio.");
+        throw new Error(extractErrorMessage(data.error, "No se encontró el folio."));
       }
       setLookupResult(data);
     } catch (err: unknown) {

@@ -7,7 +7,7 @@ import {
   SURVEY_BEFORE_QUESTIONS,
 } from "../data/emmaContent";
 import type { AppSection, SurveyData } from "../types";
-import { fetchJson } from "../utils/api";
+import { extractErrorMessage, fetchJson } from "../utils/api";
 
 interface HelplinesAndCampusProps {
   onNavigate: (section: AppSection) => void;
@@ -84,7 +84,7 @@ export function HelplinesAndCampus({ onNavigate }: HelplinesAndCampusProps) {
     }
 
     try {
-      const { ok, data } = await fetchJson<{ surveys?: SurveyData; error?: string }>(
+      const { ok, data } = await fetchJson<{ surveys?: SurveyData; error?: unknown }>(
         "/api/surveys",
         {
           method: "POST",
@@ -93,7 +93,7 @@ export function HelplinesAndCampus({ onNavigate }: HelplinesAndCampusProps) {
         }
       );
       if (!ok || !data.surveys) {
-        throw new Error(data.error || "No se pudo guardar tu respuesta.");
+        throw new Error(extractErrorMessage(data.error, "No se pudo guardar tu respuesta."));
       }
       setSurveys(data.surveys);
       setAnswers({});

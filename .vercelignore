@@ -1,0 +1,12 @@
+.env*
+!.env.example
+.aistudio/
+data/
+node_modules/
+dist/
+server.ts
+public/assets/aistudio/*.mp4
+public/assets/aistudio/*.pdf
+public/assets/aistudio/*.jpeg
+public/assets/aistudio/Captura_*.png
+public/assets/aistudio/image_*.png

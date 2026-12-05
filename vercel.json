@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "vite build && rm -f dist/assets/aistudio/*.mp4 dist/assets/aistudio/*.pdf dist/assets/aistudio/*.jpeg dist/assets/aistudio/Captura_*.png dist/assets/aistudio/image_*.png",
+  "outputDirectory": "dist",
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/index?__path=$1"
+    },
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ]
+}

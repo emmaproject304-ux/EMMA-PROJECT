@@ -1,3 +1,28 @@
+export function extractErrorMessage(errorField: unknown, fallback: string): string {
+  if (typeof errorField === "string") {
+    const trimmed = errorField.trim();
+    return trimmed && trimmed !== "[object Object]" ? trimmed : fallback;
+  }
+
+  if (errorField && typeof errorField === "object") {
+    const record = errorField as Record<string, unknown>;
+    const nested =
+      typeof record.message === "string"
+        ? record.message.trim()
+        : typeof record.error === "string"
+        ? record.error.trim()
+        : "";
+    if (nested && nested !== "[object Object]") {
+      if (nested.toLowerCase().includes("server error has occurred")) {
+        return fallback;
+      }
+      return nested;
+    }
+  }
+
+  return fallback;
+}
+
 export async function fetchJson<T>(
   input: string,
   init?: RequestInit

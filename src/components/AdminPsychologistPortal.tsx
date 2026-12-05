@@ -19,7 +19,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { PsychologistAppointment } from "../types";
-import { fetchJson } from "../utils/api";
+import { extractErrorMessage, fetchJson } from "../utils/api";
 import { GoogleSignInButton } from "./GoogleSignInButton";
 import {
   buildAppointmentCalendarPayload,
@@ -407,7 +407,7 @@ export function AdminPsychologistPortal({
     try {
       const endpoint =
         mode === "claim" ? "/api/psychologist/claim" : "/api/psychologist/login";
-      const { ok, data } = await fetchJson<{ token?: string; error?: string }>(endpoint, {
+      const { ok, data } = await fetchJson<{ token?: string; error?: unknown }>(endpoint, {
         method: "POST",
         credentials: "include",
         headers: {
@@ -417,7 +417,7 @@ export function AdminPsychologistPortal({
         body: JSON.stringify({ passcode: passcodeInput }),
       });
       if (!ok || !data.token) {
-        throw new Error(data.error || "No fue posible iniciar sesión.");
+        throw new Error(extractErrorMessage(data.error, "No fue posible iniciar sesión."));
       }
       onAdminAuthSuccess(data.token);
       setPasscodeInput("");
@@ -461,7 +461,7 @@ export function AdminPsychologistPortal({
       if (adminToken) {
         headers.Authorization = `Bearer ${adminToken}`;
       }
-      const { ok, data } = await fetchJson<{ error?: string }>(
+      const { ok, data } = await fetchJson<{ error?: unknown }>(
         `/api/psychologist/appointments/${id}`,
         {
           method: "PATCH",
@@ -477,7 +477,7 @@ export function AdminPsychologistPortal({
         setEditingNoteId(null);
         await fetchAppointments(adminToken);
       } else {
-        setActionError(data.error || "No se pudo actualizar la cita.");
+        setActionError(extractErrorMessage(data.error, "No se pudo actualizar la cita."));
       }
     } catch {
       setActionError("Error de conexión al actualizar la cita.");
@@ -495,7 +495,7 @@ export function AdminPsychologistPortal({
       if (adminToken) {
         headers.Authorization = `Bearer ${adminToken}`;
       }
-      const { ok, data } = await fetchJson<{ error?: string }>(
+      const { ok, data } = await fetchJson<{ error?: unknown }>(
         `/api/psychologist/appointments/${id}`,
         {
           method: "DELETE",
@@ -510,7 +510,7 @@ export function AdminPsychologistPortal({
         }
         await fetchAppointments(adminToken);
       } else {
-        setActionError(data.error || "No se pudo borrar la cita.");
+        setActionError(extractErrorMessage(data.error, "No se pudo borrar la cita."));
       }
     } catch {
       setActionError("Error de conexión al borrar la cita.");

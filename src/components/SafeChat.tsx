@@ -8,7 +8,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { AppSection, ChatMessage } from "../types";
-import { fetchJson } from "../utils/api";
+import { extractErrorMessage, fetchJson } from "../utils/api";
 
 interface SafeChatProps {
   onNavigate: (section: AppSection) => void;
@@ -80,7 +80,7 @@ export function SafeChat({ onNavigate }: SafeChatProps) {
         suggestedAction?: ChatMessage["suggestedAction"];
         emotionalTone?: ChatMessage["emotionalTone"];
         quickReplies?: string[];
-        error?: string;
+        error?: unknown;
       }>("/api/chat", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -94,7 +94,10 @@ export function SafeChat({ onNavigate }: SafeChatProps) {
 
       if (!ok || !data.reply) {
         throw new Error(
-          data.error || "No pudimos recibir respuesta del servidor en este momento."
+          extractErrorMessage(
+            data.error,
+            "No pudimos recibir respuesta del servidor en este momento."
+          )
         );
       }
 
@@ -114,7 +117,9 @@ export function SafeChat({ onNavigate }: SafeChatProps) {
       setMessages((prev) => [...prev, assistantMsg]);
     } catch (err: unknown) {
       const msg =
-        err instanceof Error ? err.message : "Ocurrió un problema de conexión.";
+        err instanceof Error && err.message && err.message !== "[object Object]"
+          ? err.message
+          : "Ocurrió un problema de conexión.";
       setErrorMsg(msg);
     } finally {
       setIsLoading(false);
